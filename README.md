@@ -1,73 +1,42 @@
 <div align="center">
-  <br />
+  <img src="./assets/zeyqen-logo.webp" alt="Zeyqen embroidered wordmark" width="420" />
+  <h1>ZEYQEN</h1>
+  <p><strong>A quieter way to download.</strong></p>
+  <p><code>808s &amp; daydreams.</code></p>
 
-  <img src="./assets/zeyqen-logo.webp" alt="Zeyqen" width="360" />
+  <p>
+    <img src="https://img.shields.io/badge/status-in%20development-93032E?style=flat-square&labelColor=151515" alt="Status: in development" />
+    <img src="https://img.shields.io/badge/platform-Windows-151515?style=flat-square&logo=windows&logoColor=white" alt="Platform: Windows" />
+    <img src="https://img.shields.io/github/license/zeyqen/zeyqen?style=flat-square&color=93032E&labelColor=151515" alt="MIT license" />
+  </p>
 
-  <br />
-
-  <p><strong><code>808s &amp; daydreams.</code></strong></p>
-  <p><sub>A lightweight download manager for Windows.</sub></p>
-
-  <br />
-
-  <a href="https://github.com/zeyqen/zeyqen">
-    <img src="https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-93032E?style=for-the-badge&labelColor=151515" alt="In development" />
-  </a>
-  <a href="https://github.com/zeyqen/zeyqen/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/LICENSE-MIT-151515?style=for-the-badge&labelColor=93032E" alt="MIT License" />
-  </a>
-
-  <br />
-  <br />
-
-  <a href="https://github.com/zeyqen/zeyqen">SOURCE CODE</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/kaxokaze">DEVELOPER</a>
+  <p>
+    <a href="#overview">Overview</a>
+    &nbsp;·&nbsp;
+    <a href="#design-intent">Design intent</a>
+    &nbsp;·&nbsp;
+    <a href="#developer">Developer</a>
+  </p>
 </div>
 
 ---
 
-<div align="center">
-  <sub>THE IDEA</sub>
-  <h2>FAST WITHOUT THE FRICTION.</h2>
-  <p>Built to make downloading feel simple, focused, and effortless.</p>
-</div>
+## Overview
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <sub>01</sub><br />
-      <strong>LIGHTWEIGHT</strong><br />
-      <sub>Low overhead.</sub>
-    </td>
-    <td align="center" width="33%">
-      <sub>02</sub><br />
-      <strong>SPEED-FOCUSED</strong><br />
-      <sub>Performance first.</sub>
-    </td>
-    <td align="center" width="33%">
-      <sub>03</sub><br />
-      <strong>TERMINAL-FIRST</strong><br />
-      <sub>Control, without clutter.</sub>
-    </td>
-  </tr>
-</table>
+Zeyqen is a lightweight, Windows-first download manager being built to stay in the background. When a download starts, it opens a focused terminal interface and keeps the workflow simple.
 
-<br />
+## Design intent
 
-<div align="center">
-  <sub>IN DEVELOPMENT · WINDOWS</sub>
-</div>
+- **Quiet by default** — stay out of the way until a download starts.
+- **Terminal-first** — bring the controls into a focused interface.
+- **Low interaction** — keep the download flow simple from start to finish.
+
+> Currently in development.
 
 ---
 
-<div align="center">
-  <sub>DESIGNED &amp; DEVELOPED BY</sub>
+<div align="center" id="developer">
+  <sub>BUILT BY</sub>
   <h2><a href="https://github.com/kaxokaze">KAXOKAZE</a></h2>
   <sub>Independent developer</sub>
-
-  <br />
-  <br />
-
-  <sub>ZEYQEN — 2026</sub>
 </div>
