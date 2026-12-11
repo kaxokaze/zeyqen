@@ -104,6 +104,17 @@ DWORD ensure_download_directory(const DownloadId& id) noexcept
     return create_directory_recursive(download_state_directory(id));
 }
 
+DWORD ensure_directory(const std::wstring& path) noexcept
+{
+    return create_directory_recursive(path);
+}
+
+std::wstring staging_path(const std::wstring& destination_directory, const DownloadId& id)
+{
+    const std::string name = download_id_to_string(id);
+    return join(destination_directory, std::wstring(L".zeyqen-") + std::wstring(name.begin(), name.end()) + L".part");
+}
+
 std::vector<DownloadId> list_download_ids() noexcept
 {
     std::vector<DownloadId> ids;

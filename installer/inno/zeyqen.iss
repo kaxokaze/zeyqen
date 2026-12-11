@@ -57,6 +57,7 @@ Root: HKCU; Subkey: "Software\Mozilla\NativeMessagingHosts\com.zeyqen.host"; Val
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "ZEYQEN"; ValueData: """{app}\{#AppExe}"" --core"; Tasks: autostart; Flags: uninsdeletevalue
 
 [UninstallDelete]
+Type: files; Name: "{app}\allowed_origins.txt"
 Type: files; Name: "{app}\manifests\com.zeyqen.host.chrome.json"
 Type: files; Name: "{app}\manifests\com.zeyqen.host.firefox.json"
 Type: dirifempty; Name: "{app}\manifests"
@@ -87,10 +88,20 @@ begin
   SaveStringToFile(ExpandConstant('{app}\manifests\') + TargetName, Raw, False);
 end;
 
+procedure WriteAllowedOrigins();
+var
+  Raw: AnsiString;
+begin
+  // The host validates the browser-provided origin against this file.
+  Raw := '{#ChromeExtensionId}' + #13#10;
+  SaveStringToFile(ExpandConstant('{app}\allowed_origins.txt'), Raw, False);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
   begin
+    WriteAllowedOrigins();
     WriteManifest('com.zeyqen.host.chrome.json.in', 'com.zeyqen.host.chrome.json',
       'allowed_origins', 'chrome-extension://{#ChromeExtensionId}/');
     WriteManifest('com.zeyqen.host.firefox.json.in', 'com.zeyqen.host.firefox.json',
