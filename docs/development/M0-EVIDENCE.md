@@ -14,7 +14,7 @@ when the listed commands were actually run and their results observed.
 | Node.js | v24.22.0 |
 | CMake | 4.4.4 (installed 2026-12-12) |
 | Ninja | installed 2026-12-12 |
-| MSVC / Windows SDK | not yet installed |
+| MSVC / Windows SDK | MSVC 14.44 via Build Tools 17.14.37930.15, installed 2026-12-12 |
 | Remote | `https://github.com/kaxokaze/zeyqen`, `main` = `b1e7ec0`, SHA-256 object format |
 
 Environment finding: the remote repository uses the SHA-256 object format.
@@ -101,6 +101,37 @@ Risk introduced:   None; test-only tooling.
 Next smallest task: ZQ-M0-02 after the MSVC toolchain is available.
 ```
 
+## ZQ-M0-02 / ZQ-M0-04 … ZQ-M0-07 — Build skeleton, common library, executables, first tests
+
+```text
+Task ID:           ZQ-M0-02, ZQ-M0-04, ZQ-M0-05, ZQ-M0-06, ZQ-M0-07
+Goal:              Configured CMake project with presets, common library with build
+                   metadata, both executable targets and a CTest-wired test executable.
+Files changed:     CMakeLists.txt, CMakePresets.json, cmake/CompilerOptions.cmake,
+                   core/common/{CMakeLists.txt,include/zeyqen/common/*,src/version.cpp},
+                   app/{CMakeLists.txt,main.cpp}, host/{CMakeLists.txt,main.cpp},
+                   tests/unit/{CMakeLists.txt,test_harness.h,common/version_test.cpp},
+                   tools/scripts/msvc-env.ps1
+Design decision:   Ninja + MSVC presets; /W4 /WX /permissive- /utf-8 for owned code;
+                   static CRT (MultiThreaded) as the current target; build metadata
+                   generated from the git commit at configure time.
+Tests added:       version_test (version and build-info invariants),
+                   app_smoke, host_smoke (executables exit 0).
+Commands run:      . .\tools\scripts\msvc-env.ps1
+                   cmake --preset debug && cmake --build --preset debug && ctest --preset debug
+                   cmake --preset release && cmake --build --preset release && ctest --preset release
+Results:           Debug: 3/3 tests passed. Release: 3/3 tests passed.
+                   zeyqen.exe -> "ZEYQEN 0.1.0 (0.1.0+6fb44cc Debug MSVC 19.44.35230.0)"
+                   zeyqen-host.exe -> "zeyqen-host 0.1.0 (...)"
+                   Deliberate failure: replacing a check with kVersion == "0.0.0-bogus"
+                   produced "Test #1: version_test ... Failed" with the exact source line;
+                   after reverting, 3/3 passed again.
+Known limits:      clang-cl preset is committed but not yet verified (clang-cl not
+                   installed locally; belongs to ZQ-M0-09).
+Risk introduced:   None.
+Next smallest task: ZQ-M0-03 (docs/DEVELOPMENT.md).
+```
+
 ---
 
 ## Status summary
@@ -108,7 +139,13 @@ Next smallest task: ZQ-M0-02 after the MSVC toolchain is available.
 | Task | Status |
 |---|---|
 | ZQ-M0-01 | VERIFIED (local) |
-| ZQ-M0-02 … ZQ-M0-09 | BLOCKED — MSVC Build Tools / Windows SDK installation |
+| ZQ-M0-02 | VERIFIED (MSVC) |
+| ZQ-M0-03 | PENDING |
+| ZQ-M0-04 | VERIFIED |
+| ZQ-M0-05 | VERIFIED |
+| ZQ-M0-06 | VERIFIED |
+| ZQ-M0-07 | VERIFIED |
+| ZQ-M0-08 … ZQ-M0-09 | PENDING — CI not authored yet |
 | ZQ-M0-10 | VERIFIED |
 | ZQ-M0-11 | VERIFIED |
 | ZQ-M0-12 | VERIFIED |
@@ -117,7 +154,8 @@ Next smallest task: ZQ-M0-02 after the MSVC toolchain is available.
 
 Open items:
 
-- Install MSVC Build Tools and Windows SDK, then resume at ZQ-M0-02.
+- ZQ-M0-03 development documentation.
+- ZQ-M0-08 / ZQ-M0-09 CI workflows, including clang-cl verification.
 - Decide placement of the supplied planning pack in the repository.
 
 Late observations:
