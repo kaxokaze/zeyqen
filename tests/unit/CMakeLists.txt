@@ -8,6 +8,8 @@ zeyqen_set_warnings(zeyqen_tests_common)
 add_test(NAME version_test COMMAND zeyqen_tests_common)
 add_test(NAME app_smoke COMMAND zeyqen --version)
 add_test(NAME host_smoke COMMAND zeyqen-host)
+# No allowlist and no origin: the host must fail closed.
+set_tests_properties(host_smoke PROPERTIES WILL_FAIL TRUE)
 
 add_executable(zeyqen_tests_host host/host_test.cpp)
 target_link_libraries(zeyqen_tests_host PRIVATE zeyqen_host_lib)
