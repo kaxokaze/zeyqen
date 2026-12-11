@@ -29,6 +29,10 @@ Zeyqen is being built to stay out of your way. It runs in the background, then o
 
 `QUIET BY DEFAULT` &nbsp;·&nbsp; `TERMINAL-FIRST` &nbsp;·&nbsp; `LOW FRICTION`
 
+## Development
+
+Build, test and harness instructions are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
 ---
 
 <div align="center">
