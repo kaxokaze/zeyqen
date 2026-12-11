@@ -140,12 +140,13 @@ Next smallest task: ZQ-M0-03 (docs/DEVELOPMENT.md).
 |---|---|
 | ZQ-M0-01 | VERIFIED (local) |
 | ZQ-M0-02 | VERIFIED (MSVC) |
-| ZQ-M0-03 | PENDING |
+| ZQ-M0-03 | VERIFIED |
 | ZQ-M0-04 | VERIFIED |
 | ZQ-M0-05 | VERIFIED |
 | ZQ-M0-06 | VERIFIED |
 | ZQ-M0-07 | VERIFIED |
-| ZQ-M0-08 … ZQ-M0-09 | PENDING — CI not authored yet |
+| ZQ-M0-08 | IMPLEMENTED — workflow authored; CI run required to verify |
+| ZQ-M0-09 | IMPLEMENTED — clang-cl job authored; local verification pending LLVM install |
 | ZQ-M0-10 | VERIFIED |
 | ZQ-M0-11 | VERIFIED |
 | ZQ-M0-12 | VERIFIED |
@@ -154,8 +155,8 @@ Next smallest task: ZQ-M0-03 (docs/DEVELOPMENT.md).
 
 Open items:
 
-- ZQ-M0-03 development documentation.
-- ZQ-M0-08 / ZQ-M0-09 CI workflows, including clang-cl verification.
+- Verify the CI workflow on GitHub (push + pull request required).
+- Verify the clang-cl preset locally once LLVM is installed.
 - Decide placement of the supplied planning pack in the repository.
 
 Late observations:
