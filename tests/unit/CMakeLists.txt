@@ -27,6 +27,12 @@ target_include_directories(zeyqen_tests_http PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 zeyqen_set_warnings(zeyqen_tests_http)
 add_test(NAME http_parser_test COMMAND zeyqen_tests_http)
 
+add_executable(zeyqen_tests_journal journal/journal_test.cpp)
+target_link_libraries(zeyqen_tests_journal PRIVATE zeyqen_journal)
+target_include_directories(zeyqen_tests_journal PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+zeyqen_set_warnings(zeyqen_tests_journal)
+add_test(NAME journal_test COMMAND zeyqen_tests_journal)
+
 add_executable(zeyqen_tests_storage storage/storage_test.cpp)
 target_link_libraries(zeyqen_tests_storage PRIVATE zeyqen_writer zeyqen_storage)
 target_include_directories(zeyqen_tests_storage PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
