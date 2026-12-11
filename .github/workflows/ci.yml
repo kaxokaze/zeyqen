@@ -18,7 +18,15 @@ jobs:
       matrix:
         preset: [debug, release]
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout initialises a SHA-1 repository and cannot fetch from
+      # this SHA-256 repository, so check out explicitly with a matching format.
+      - name: Checkout (SHA-256 repository)
+        shell: pwsh
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
+          git fetch --depth 1 origin "$env:GITHUB_REF"
+          git checkout --detach FETCH_HEAD
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
@@ -50,7 +58,13 @@ jobs:
     name: clang-cl (debug)
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repository)
+        shell: pwsh
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
+          git fetch --depth 1 origin "$env:GITHUB_REF"
+          git checkout --detach FETCH_HEAD
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
@@ -76,7 +90,13 @@ jobs:
     name: Harness smoke (Node)
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repository)
+        shell: pwsh
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
+          git fetch --depth 1 origin "$env:GITHUB_REF"
+          git checkout --detach FETCH_HEAD
       - name: Ranged download with verification
         run: node harness/driver/run.mjs --scenario S01 --size 4MiB --connections 4 --downloads 2
       - name: Shim probe S06
