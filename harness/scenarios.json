@@ -1,0 +1,12 @@
+{
+  "S01": { "name": "single unlimited", "rangeMode": "honor" },
+  "S02": { "name": "per-connection throttle", "rangeMode": "honor", "throttle": 524288 },
+  "S03": { "name": "connection cap", "rangeMode": "honor", "maxConnections": 1 },
+  "S04": { "name": "stalled connection", "rangeMode": "honor", "stallAfterBytes": 131072, "stallMs": 4000 },
+  "S05": { "name": "range disabled", "rangeMode": "ignore" },
+  "S06": { "name": "range ignored (200)", "rangeMode": "ignore" },
+  "S07": { "name": "403 on range", "rangeMode": "forbidden" },
+  "S08": { "name": "416", "rangeMode": "rangeNotSatisfiable" },
+  "S13": { "name": "HTML login page", "rangeMode": "html" },
+  "S24": { "name": "redirect chain including private/local destination", "rangeMode": "honor", "redirect": true }
+}

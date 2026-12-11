@@ -28,6 +28,7 @@ CMakeFiles/
 # Harness output
 /harness/results/
 /harness/logs/
+/harness/.run/
 node_modules/
 
 # Local test artifacts and downloaded files
