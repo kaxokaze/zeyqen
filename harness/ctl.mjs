@@ -28,7 +28,11 @@ function alive(pid) {
 }
 
 async function start(opts) {
-    if (readState()) throw new Error('harness already running; run stop first');
+    const existing = readState();
+    if (existing) {
+        if (alive(existing.pid)) throw new Error('harness already running; run stop first');
+        fs.rmSync(STATE_PATH, { force: true });
+    }
     const scenario = opts.scenario ?? 'S01';
     const log = path.join(LOG_DIR, 'requests.jsonl');
     fs.mkdirSync(RUN_DIR, { recursive: true });
@@ -55,6 +59,9 @@ async function start(opts) {
             reject(new Error(`origin exited early (${code})`));
         });
     });
+    // The child writes nothing else to stdout once it is listening (request
+    // logs go to its log file), so close the pipe and detach it.
+    child.stdout.destroy();
     child.unref();
     fs.writeFileSync(
         STATE_PATH,
