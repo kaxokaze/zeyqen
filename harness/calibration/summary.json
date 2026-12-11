@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "label": "harness calibration",
+  "note": "Harness measurement only. Not a ZEYQEN performance result.",
+  "generatedAt": "2026-12-11T19:05:39.935Z",
+  "reference": {
+    "singleMs": 15890,
+    "fourMs": 3850,
+    "ratio": 4.12,
+    "waste": 1
+  },
+  "tolerance": {
+    "duration": 0.15,
+    "ratio": 0.15,
+    "waste": 0.001
+  },
+  "measured": {
+    "singleMs": 16008,
+    "fourMs": 4019,
+    "ratio": 3.983,
+    "wasteRatio": 1
+  },
+  "checks": {
+    "singleDuration": true,
+    "fourDuration": true,
+    "speedupRatio": true,
+    "wasteRatio": true
+  },
+  "pass": true
+}
