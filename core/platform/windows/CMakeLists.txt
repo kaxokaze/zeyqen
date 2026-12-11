@@ -1,5 +1,6 @@
 add_library(zeyqen_platform_windows STATIC
     src/completion_port.cpp
+    src/utf.cpp
 )
 
 target_include_directories(zeyqen_platform_windows PUBLIC include)
