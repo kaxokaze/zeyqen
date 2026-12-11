@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="./assets/zeyqen-logo.webp" alt="Zeyqen embroidered wordmark" width="420" />
+  <img src="./assets/zeyqen-logo.webp" alt="Zeyqen embroidered wordmark" width="380" />
   <h1>ZEYQEN</h1>
-  <p><strong>A quieter way to download.</strong></p>
-  <p><code>808s &amp; daydreams.</code></p>
+  <p><strong>A background-first download manager for Windows.</strong></p>
+  <p><em>808s &amp; daydreams.</em></p>
 
   <p>
     <img src="https://img.shields.io/badge/status-in%20development-93032E?style=flat-square&labelColor=151515" alt="Status: in development" />
@@ -11,32 +11,27 @@
   </p>
 
   <p>
-    <a href="#overview">Overview</a>
+    <a href="https://github.com/zeyqen/zeyqen/issues">Issues</a>
     &nbsp;·&nbsp;
-    <a href="#design-intent">Design intent</a>
+    <a href="./LICENSE">License</a>
     &nbsp;·&nbsp;
-    <a href="#developer">Developer</a>
+    <a href="https://github.com/kaxokaze">Developer</a>
   </p>
 </div>
 
 ---
 
-## Overview
+## The idea
 
-Zeyqen is a lightweight, Windows-first download manager being built to stay in the background. When a download starts, it opens a focused terminal interface and keeps the workflow simple.
+Zeyqen is being built to stay out of your way. It runs in the background, then opens a focused terminal interface when a download begins.
 
-## Design intent
+## The approach
 
-- **Quiet by default** — stay out of the way until a download starts.
-- **Terminal-first** — bring the controls into a focused interface.
-- **Low interaction** — keep the download flow simple from start to finish.
-
-> Currently in development.
+`QUIET BY DEFAULT` &nbsp;·&nbsp; `TERMINAL-FIRST` &nbsp;·&nbsp; `LOW FRICTION`
 
 ---
 
-<div align="center" id="developer">
+<div align="center">
   <sub>BUILT BY</sub>
   <h2><a href="https://github.com/kaxokaze">KAXOKAZE</a></h2>
-  <sub>Independent developer</sub>
 </div>
