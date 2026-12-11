@@ -1,4 +1,5 @@
 add_library(zeyqen_common STATIC
+    src/interval_set.cpp
     src/version.cpp
 )
 

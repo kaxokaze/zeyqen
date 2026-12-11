@@ -75,9 +75,10 @@ TlsErrorClass verify_server_certificate(PCCERT_CONTEXT certificate, std::string_
         status.cbSize = sizeof(status);
         if (!CertVerifyCertificateChainPolicy(CERT_CHAIN_POLICY_SSL, chain, &policy, &status)) {
             classification = TlsErrorClass::untrusted_root;
-        } else if (status.dwError == CERT_E_CN_NO_MATCH || status.dwError == CERT_E_WRONG_USAGE) {
+        } else if (status.dwError == static_cast<DWORD>(CERT_E_CN_NO_MATCH) ||
+                   status.dwError == static_cast<DWORD>(CERT_E_WRONG_USAGE)) {
             classification = TlsErrorClass::hostname_mismatch;
-        } else if (status.dwError == CERT_E_EXPIRED) {
+        } else if (status.dwError == static_cast<DWORD>(CERT_E_EXPIRED)) {
             classification = TlsErrorClass::expired;
         } else if (status.dwError != 0) {
             classification = TlsErrorClass::untrusted_root;

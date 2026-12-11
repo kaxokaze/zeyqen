@@ -52,7 +52,7 @@ const char* class_name(TlsErrorClass classification) noexcept
 
 TlsErrorClass classify_security_status(long security_status) noexcept
 {
-    switch (static_cast<unsigned long>(security_status)) {
+    switch (security_status) {
     case SEC_E_UNTRUSTED_ROOT:
     case CERT_E_UNTRUSTEDROOT:
     case CERT_E_CHAINING:
