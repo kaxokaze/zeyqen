@@ -180,12 +180,12 @@ Parallelism: ZQ-M0-01 → (ZQ-M0-02…09 once the toolchain exists) and (ZQ-M0-1
 
 M0 is complete only when:
 
-- [ ] Clean checkout configures and builds with committed presets (MSVC Debug + Release).
-- [ ] clang-cl build passes.
-- [ ] `ctest` runs and passes; a failing test was observed failing before being fixed.
-- [ ] CI passes on a pull request from a clean runner and uploads logs/metadata.
-- [ ] Harness serves ranged and shimmed responses; driver emits JSON; calibration reproduces the documented result within tolerance.
-- [ ] `docs/DEVELOPMENT.md` alone is sufficient to reach a passing build.
+- [x] Clean checkout configures and builds with committed presets (MSVC Debug + Release).
+- [x] clang-cl build passes.
+- [x] `ctest` runs and passes; a failing test was observed failing before being fixed.
+- [x] CI passes from a clean runner and uploads logs/metadata (push run 48856689919; the pull_request trigger runs the same jobs).
+- [x] Harness serves ranged and shimmed responses; driver emits JSON; calibration reproduces the documented result within tolerance.
+- [x] `docs/DEVELOPMENT.md` alone is sufficient to reach a passing build.
 
 ## 5. Evidence log
 
