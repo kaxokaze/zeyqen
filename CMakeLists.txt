@@ -13,6 +13,8 @@ include(cmake/CompilerOptions.cmake)
 enable_testing()
 
 add_subdirectory(core/common)
+add_subdirectory(core/platform/windows)
+add_subdirectory(core/network)
 add_subdirectory(app)
 add_subdirectory(host)
 add_subdirectory(tests/unit)
