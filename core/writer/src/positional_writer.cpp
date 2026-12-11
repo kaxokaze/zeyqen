@@ -11,12 +11,13 @@ namespace zeyqen::writer {
 
 DWORD PositionalWriter::open(const std::wstring& path,
                              zeyqen::platform::CompletionPort& port, bool sparse,
-                             std::uint64_t size) noexcept
+                             std::uint64_t size, bool truncate) noexcept
 {
     close();
 
     zeyqen::platform::UniqueHandle handle(CreateFileW(
-        path.c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+        path.c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, nullptr,
+        truncate ? CREATE_ALWAYS : OPEN_EXISTING,
         FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED, nullptr));
     if (!handle.valid()) return GetLastError();
 
@@ -31,8 +32,11 @@ DWORD PositionalWriter::open(const std::wstring& path,
         }
     }
 
+    LARGE_INTEGER current{};
+    if (!GetFileSizeEx(handle.get(), &current)) return GetLastError();
+    const std::uint64_t target = std::max<std::uint64_t>(size, static_cast<std::uint64_t>(current.QuadPart));
     FILE_END_OF_FILE_INFO end_of_file{};
-    end_of_file.EndOfFile.QuadPart = static_cast<LONGLONG>(size);
+    end_of_file.EndOfFile.QuadPart = static_cast<LONGLONG>(target);
     if (!SetFileInformationByHandle(handle.get(), FileEndOfFileInfo, &end_of_file,
                                     sizeof(end_of_file))) {
         return GetLastError();

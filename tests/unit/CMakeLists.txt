@@ -6,8 +6,14 @@ target_include_directories(zeyqen_tests_common PRIVATE ${CMAKE_CURRENT_SOURCE_DI
 zeyqen_set_warnings(zeyqen_tests_common)
 
 add_test(NAME version_test COMMAND zeyqen_tests_common)
-add_test(NAME app_smoke COMMAND zeyqen)
+add_test(NAME app_smoke COMMAND zeyqen --version)
 add_test(NAME host_smoke COMMAND zeyqen-host)
+
+add_test(NAME cli_version COMMAND zeyqen --version)
+add_test(NAME cli_usage COMMAND zeyqen)
+set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)
+add_test(NAME cli_add_requires_url COMMAND zeyqen add)
+set_tests_properties(cli_add_requires_url PROPERTIES WILL_FAIL TRUE)
 
 add_executable(zeyqen_tests_network
     network/iocp_socket_test.cpp
@@ -26,6 +32,18 @@ target_link_libraries(zeyqen_tests_http PRIVATE zeyqen_http)
 target_include_directories(zeyqen_tests_http PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 zeyqen_set_warnings(zeyqen_tests_http)
 add_test(NAME http_parser_test COMMAND zeyqen_tests_http)
+
+add_executable(zeyqen_tests_planner planner/planner_test.cpp)
+target_link_libraries(zeyqen_tests_planner PRIVATE zeyqen_planner)
+target_include_directories(zeyqen_tests_planner PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+zeyqen_set_warnings(zeyqen_tests_planner)
+add_test(NAME planner_test COMMAND zeyqen_tests_planner)
+
+add_executable(zeyqen_tests_scheduler scheduler/scheduler_test.cpp)
+target_link_libraries(zeyqen_tests_scheduler PRIVATE zeyqen_scheduler)
+target_include_directories(zeyqen_tests_scheduler PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+zeyqen_set_warnings(zeyqen_tests_scheduler)
+add_test(NAME scheduler_test COMMAND zeyqen_tests_scheduler)
 
 add_executable(zeyqen_tests_journal journal/journal_test.cpp)
 target_link_libraries(zeyqen_tests_journal PRIVATE zeyqen_journal)
@@ -57,9 +75,21 @@ if(NODE_EXECUTABLE)
     target_include_directories(zeyqen_tests_probe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     zeyqen_set_warnings(zeyqen_tests_probe)
 
+    add_executable(zeyqen_tests_engine download/engine_test.cpp)
+    target_link_libraries(zeyqen_tests_engine PRIVATE zeyqen_download)
+    target_include_directories(zeyqen_tests_engine PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    zeyqen_set_warnings(zeyqen_tests_engine)
+
     foreach(scenario S01 S06 S07 S08)
         add_test(NAME probe_${scenario}
             COMMAND ${NODE_EXECUTABLE} ${CMAKE_SOURCE_DIR}/harness/http-run.mjs ${scenario} $<TARGET_FILE:zeyqen_tests_probe>
         )
+    endforeach()
+
+    foreach(scenario S01 S06 S07)
+        add_test(NAME engine_${scenario}
+            COMMAND ${NODE_EXECUTABLE} ${CMAKE_SOURCE_DIR}/harness/http-run.mjs ${scenario} $<TARGET_FILE:zeyqen_tests_engine>
+        )
+        set_tests_properties(engine_${scenario} PROPERTIES TIMEOUT 300)
     endforeach()
 endif()
