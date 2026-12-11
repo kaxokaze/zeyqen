@@ -145,19 +145,47 @@ Next smallest task: ZQ-M0-03 (docs/DEVELOPMENT.md).
 | ZQ-M0-05 | VERIFIED |
 | ZQ-M0-06 | VERIFIED |
 | ZQ-M0-07 | VERIFIED |
-| ZQ-M0-08 | IMPLEMENTED — workflow authored; CI run required to verify |
-| ZQ-M0-09 | IMPLEMENTED — clang-cl job authored; local verification pending LLVM install |
+| ZQ-M0-08 | VERIFIED — GitHub Actions run 48856689919 |
+| ZQ-M0-09 | VERIFIED — clang-cl job in run 48856689919 |
 | ZQ-M0-10 | VERIFIED |
 | ZQ-M0-11 | VERIFIED |
 | ZQ-M0-12 | VERIFIED |
 | ZQ-M0-13 | VERIFIED |
 | ZQ-M0-14 | VERIFIED |
 
+## ZQ-M0-08 / ZQ-M0-09 — CI
+
+```text
+Task ID:           ZQ-M0-08, ZQ-M0-09
+Goal:              Pull-request CI building and testing with MSVC and clang-cl.
+Files changed:     .github/workflows/ci.yml
+Design decision:   windows-2022 runner; MSVC debug and release matrix via presets;
+                   separate clang-cl job; harness smoke job with ranged download and
+                   shim probes; test logs and build metadata uploaded as artifacts.
+Tests added:       None (pipeline task).
+Commands run:      gh run watch 48856689919
+Results:           Run 48856689919 passed:
+                     MSVC (debug)     - configure, build, test, metadata, artifact upload
+                     MSVC (release)   - configure, build, test, metadata, artifact upload
+                     clang-cl (debug) - configure, build, test
+                     Harness smoke    - 4 ranged connections x 2 downloads, probes S06/S07/S24
+Known limits:      First run (48856301076) failed: actions/checkout initialises a
+                   SHA-1 repository and cannot fetch from this SHA-256 repository.
+                   Replaced with an explicit git init --object-format=sha256 +
+                   fetch $GITHUB_REF + checkout FETCH_HEAD step in each job.
+                   Node 20 deprecation warnings remain for third-party actions
+                   (ilammy/msvc-dev-cmd@v1, actions/upload-artifact@v4).
+Risk introduced:   None.
+Next smallest task: M0 exit review, then M1.1 (Winsock/IOCP spike).
+```
+
+---
+
 Open items:
 
-- Verify the CI workflow on GitHub (push + pull request required).
-- Verify the clang-cl preset locally once LLVM is installed.
 - Decide placement of the supplied planning pack in the repository.
+- The remote repository is canonical at `https://github.com/zeyqen/zeyqen` (the
+  old `kaxokaze/zeyqen` URL redirects); the local remote has been updated.
 
 Late observations:
 
