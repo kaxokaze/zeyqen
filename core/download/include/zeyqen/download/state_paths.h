@@ -28,6 +28,13 @@ struct DownloadPaths {
 };
 [[nodiscard]] DownloadPaths download_paths(const DownloadId& id);
 [[nodiscard]] DWORD ensure_download_directory(const DownloadId& id) noexcept;
+// Creates a directory and its parents (idempotent).
+[[nodiscard]] DWORD ensure_directory(const std::wstring& path) noexcept;
+
+// Staging lives on the destination volume so final placement is a
+// same-volume, no-replace move rather than a cross-volume copy.
+[[nodiscard]] std::wstring staging_path(const std::wstring& destination_directory,
+                                       const DownloadId& id);
 
 // All download IDs found in the state root (directories with a queue file).
 [[nodiscard]] std::vector<DownloadId> list_download_ids() noexcept;

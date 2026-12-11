@@ -807,6 +807,7 @@ DWORD initialize_session(Session& session, const DownloadId& id, const JobOption
     session.url = url;
     session.options = options;
     session.paths = download_paths(id);
+    session.paths.staging = staging_path(options.destination_directory, id);
     session.destination_directory = options.destination_directory;
     session.total_known = probe_result.total_size_known && probe_result.total_size > 0;
     session.total_size = probe_result.total_size;
@@ -912,6 +913,8 @@ DWORD add_download(const JobOptions& options, JobControl& control,
     id = generate_download_id();
     error = ensure_download_directory(id);
     if (error != ERROR_SUCCESS) return error;
+    error = ensure_directory(options.destination_directory);
+    if (error != ERROR_SUCCESS) return error;
 
     Session session;
     session.control = &control;
@@ -934,10 +937,11 @@ DWORD resume_download(const DownloadId& id, JobControl& control, const StatusObs
     const network::WinsockRuntime winsock;
     if (!winsock.ok()) return static_cast<DWORD>(winsock.error());
 
-    const DownloadPaths paths = download_paths(id);
+    DownloadPaths paths = download_paths(id);
     QueueMetadata queue;
     DWORD error = zeyqen::journal::read_queue_metadata(paths.queue_metadata, queue);
     if (error != ERROR_SUCCESS) return error;
+    paths.staging = staging_path(zeyqen::platform::utf8_to_wide(queue.destination_directory), id);
 
     JournalScan scan;
     error = zeyqen::journal::JournalFile::scan(paths.journal, scan);
@@ -1046,7 +1050,11 @@ DWORD resume_download(const DownloadId& id, JobControl& control, const StatusObs
 
 DWORD cancel_download(const DownloadId& id)
 {
-    const DownloadPaths paths = download_paths(id);
+    DownloadPaths paths = download_paths(id);
+    QueueMetadata queue;
+    if (zeyqen::journal::read_queue_metadata(paths.queue_metadata, queue) == ERROR_SUCCESS) {
+        paths.staging = staging_path(zeyqen::platform::utf8_to_wide(queue.destination_directory), id);
+    }
     JournalScan scan;
     const DWORD error = zeyqen::journal::JournalFile::scan(paths.journal, scan);
     if (error != ERROR_SUCCESS) return error;

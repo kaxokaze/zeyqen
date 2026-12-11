@@ -43,6 +43,12 @@ target_include_directories(zeyqen_tests_http PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 zeyqen_set_warnings(zeyqen_tests_http)
 add_test(NAME http_parser_test COMMAND zeyqen_tests_http)
 
+add_executable(zeyqen_tests_filename download/filename_test.cpp)
+target_link_libraries(zeyqen_tests_filename PRIVATE zeyqen_download)
+target_include_directories(zeyqen_tests_filename PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+zeyqen_set_warnings(zeyqen_tests_filename)
+add_test(NAME filename_test COMMAND zeyqen_tests_filename)
+
 add_executable(zeyqen_tests_planner planner/planner_test.cpp)
 target_link_libraries(zeyqen_tests_planner PRIVATE zeyqen_planner)
 target_include_directories(zeyqen_tests_planner PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
