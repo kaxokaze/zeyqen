@@ -10,11 +10,6 @@ namespace {
 
 constexpr std::size_t kNotFound = static_cast<std::size_t>(-1);
 
-char as_char(std::byte value) noexcept
-{
-    return static_cast<char>(value);
-}
-
 std::string_view as_view(std::span<const std::byte> bytes) noexcept
 {
     return {reinterpret_cast<const char*>(bytes.data()), bytes.size()};
