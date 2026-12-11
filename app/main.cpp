@@ -20,6 +20,8 @@
 #include <zeyqen/download/state_paths.h>
 #include <zeyqen/platform/utf.h>
 
+#include "tui.h"
+
 namespace {
 
 enum ExitCode : int {
@@ -110,6 +112,7 @@ void print_usage()
         "  zeyqen status <id> [--json]\n"
         "  zeyqen resume <id> [--json]\n"
         "  zeyqen cancel <id>\n"
+        "  zeyqen tui [--once]\n"
         "  zeyqen --version\n\n"
         "Ctrl+C pauses a running download and saves its state; resume continues it.\n",
         std::string(zeyqen::common::kVersion).c_str());
@@ -191,6 +194,9 @@ int wmain(int argc, wchar_t** argv)
     if (command == "--help" || command == "-h" || command == "help") {
         print_usage();
         return kOk;
+    }
+    if (command == "tui") {
+        return zeyqen::app::run_tui(argc > 2 && std::string(args[2]) == "--once");
     }
 
     bool as_json = false;

@@ -1,4 +1,4 @@
-add_executable(zeyqen main.cpp)
+add_executable(zeyqen main.cpp tui.cpp)
 
 target_link_libraries(zeyqen PRIVATE zeyqen_common zeyqen_download)
 

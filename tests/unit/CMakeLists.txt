@@ -9,7 +9,15 @@ add_test(NAME version_test COMMAND zeyqen_tests_common)
 add_test(NAME app_smoke COMMAND zeyqen --version)
 add_test(NAME host_smoke COMMAND zeyqen-host)
 
+add_executable(zeyqen_tests_host host/host_test.cpp)
+target_link_libraries(zeyqen_tests_host PRIVATE zeyqen_host_lib)
+target_include_directories(zeyqen_tests_host PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_SOURCE_DIR}/host)
+zeyqen_set_warnings(zeyqen_tests_host)
+add_test(NAME host_test COMMAND zeyqen_tests_host)
+
 add_test(NAME cli_version COMMAND zeyqen --version)
+add_test(NAME tui_once COMMAND zeyqen tui --once)
 add_test(NAME cli_usage COMMAND zeyqen)
 set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)
 add_test(NAME cli_add_requires_url COMMAND zeyqen add)
