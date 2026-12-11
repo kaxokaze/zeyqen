@@ -119,3 +119,55 @@ Risk introduced:    Test-only private keys are committed under tests/data/tls;
                     they are clearly marked and must never be used elsewhere.
 Next smallest task: M1.3 HTTP parser.
 ```
+
+---
+
+## M1.3 / M1.4 — HTTP parser, URL, resource probe
+
+```text
+Task ID:            M1.3, M1.4
+Goal:               Bounded incremental HTTP/1.x head parser, Content-Range,
+                    chunked decoder, strict URL parser and a ranged resource probe.
+Files changed:      CMakeLists.txt
+                    core/http/{CMakeLists.txt,
+                      include/zeyqen/http/{response_head,parser,content_range,
+                        chunked_decoder,url}.h,
+                      src/{parser,content_range,chunked_decoder,url}.cpp}
+                    core/download/{CMakeLists.txt,
+                      include/zeyqen/download/resource_probe.h,
+                      src/resource_probe.cpp}
+                    tests/unit/CMakeLists.txt
+                    tests/unit/http/http_parser_test.cpp
+                    tests/unit/download/probe_test.cpp
+                    harness/http-run.mjs
+Design decision:    - The parser is pure and incremental: no sockets, clock or
+                      global state; the header block is bounded (8 KiB status
+                      line, 64 KiB headers, 128 headers).
+                    - Duplicate Content-Length is accepted only when identical;
+                      Transfer-Encoding + Content-Length is rejected (smuggling);
+                      only chunked transfer coding is accepted.
+                    - Obsolete line folding, whitespace before the colon and
+                      bare-LF line endings are rejected.
+                    - Chunked decoding streams into a caller buffer; size lines
+                      and trailers are bounded.
+                    - URLs are strict absolute http/https; userinfo is rejected.
+                    - The resource probe lives in zeyqen_download (it depends on
+                      network, TLS and HTTP) and classifies 206/200/403/416,
+                      capturing validators and totals.
+Tests added:        http_parser_test: valid/invalid heads, incremental
+                      equivalence at several step sizes, Content-Range cases,
+                      URL cases, chunked cases, seeded property loop (5000 random
+                      inputs for parser and decoder).
+                    probe_S01/S06/S07/S08: classification against harness shims.
+Commands run:       cmake --build --preset debug && ctest --preset debug
+                    cmake --build --preset release && ctest --preset release
+Results:            Debug: 10/10 tests passed. Release: 10/10 tests passed.
+Known limits:       - No proxy resolution yet (WinHTTP comes with the proxy module).
+                    - No redirect following in the probe; a 3xx is classified and
+                      Location parsed.
+                    - No socket timeouts yet.
+                    - HTTPS probe path is implemented but tested only through the
+                      TLS module tests, not end-to-end with an HTTP origin.
+Risk introduced:    None.
+Next smallest task: M2.1 volume capability probe.
+```
