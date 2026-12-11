@@ -20,3 +20,17 @@ target_include_directories(zeyqen_tests_network PRIVATE ${CMAKE_CURRENT_SOURCE_D
 zeyqen_set_warnings(zeyqen_tests_network)
 
 add_test(NAME iocp_socket_test COMMAND zeyqen_tests_network)
+
+find_program(NODE_EXECUTABLE node)
+if(NODE_EXECUTABLE)
+    add_executable(zeyqen_tests_tls tls/schannel_test.cpp)
+    target_link_libraries(zeyqen_tests_tls PRIVATE zeyqen_tls)
+    target_include_directories(zeyqen_tests_tls PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_definitions(zeyqen_tests_tls PRIVATE
+        "ZEYQEN_TEST_CERT_DIR=\"${CMAKE_SOURCE_DIR}/tests/data/tls\""
+    )
+    zeyqen_set_warnings(zeyqen_tests_tls)
+    add_test(NAME schannel_test
+        COMMAND ${NODE_EXECUTABLE} ${CMAKE_SOURCE_DIR}/harness/tls-run.mjs $<TARGET_FILE:zeyqen_tests_tls>
+    )
+endif()
