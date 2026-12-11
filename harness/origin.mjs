@@ -72,8 +72,12 @@ function main() {
 
     function log(record) {
         const line = JSON.stringify({ ts: new Date().toISOString(), ...record });
-        if (logPath) fs.appendFileSync(logPath, line + '\n');
-        else console.log(line);
+        try {
+            if (logPath) fs.appendFileSync(logPath, line + '\n');
+            else console.log(line);
+        } catch {
+            // A closed stdout must never take the origin down.
+        }
     }
 
     let active = 0;
@@ -92,6 +96,23 @@ function main() {
         if (next) next();
     }
 
+    function writeChunk(res, chunk) {
+        return new Promise((resolve) => {
+            if (res.destroyed) return resolve(false);
+            if (res.write(chunk)) return resolve(true);
+            const onDrain = () => {
+                res.off('close', onClose);
+                resolve(true);
+            };
+            const onClose = () => {
+                res.off('drain', onDrain);
+                resolve(false);
+            };
+            res.once('drain', onDrain);
+            res.once('close', onClose);
+        });
+    }
+
     async function sendBody(res, lo, hi, pacer, stall) {
         const total = hi - lo;
         let sent = 0;
@@ -107,9 +128,9 @@ function main() {
             }
             const chunk = expectedChunk(lo + sent, n, block);
             sent += n;
-            if (!res.write(chunk)) await once(res, 'drain');
+            if (!(await writeChunk(res, chunk))) return;
         }
-        res.end();
+        if (!res.destroyed) res.end();
     }
 
     function baseHeaders(extra = {}) {
@@ -123,6 +144,9 @@ function main() {
     }
 
     async function handle(req, res) {
+        // Clients legitimately abort after a range; never let that crash the origin.
+        req.on('error', () => {});
+        res.on('error', () => {});
         const url = new URL(req.url, 'http://127.0.0.1');
         const rangeHeader = req.headers.range;
         const isHead = req.method === 'HEAD';

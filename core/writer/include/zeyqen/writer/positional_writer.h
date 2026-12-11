@@ -26,10 +26,11 @@ public:
     PositionalWriter(const PositionalWriter&) = delete;
     PositionalWriter& operator=(const PositionalWriter&) = delete;
 
-    // Creates (truncating) the staging file, associates it with the port,
-    // optionally marks it sparse and extends it to `size` bytes.
+    // Opens the staging file (creating/truncating unless `truncate` is false),
+    // associates it with the port, optionally marks it sparse and extends it
+    // to `size` bytes when that is larger than the current end of file.
     [[nodiscard]] DWORD open(const std::wstring& path, zeyqen::platform::CompletionPort& port,
-                            bool sparse, std::uint64_t size) noexcept;
+                            bool sparse, std::uint64_t size, bool truncate = true) noexcept;
 
     // Overlapped positional write, waiting for completion. Writes cannot
     // escape the current owner range; ownership checks live above this layer.

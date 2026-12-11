@@ -14,8 +14,9 @@ std::wstring join(const std::wstring& directory, const std::wstring& name)
     return out;
 }
 
-// "archive.tar.gz" with index 2 -> "archive.tar (2).gz"
-std::wstring numbered(const std::wstring& name, unsigned index)
+} // namespace
+
+std::wstring numbered_basename(const std::wstring& name, unsigned index)
 {
     const std::size_t dot = name.find_last_of(L'.');
     const std::wstring suffix = std::to_wstring(index);
@@ -23,7 +24,13 @@ std::wstring numbered(const std::wstring& name, unsigned index)
     return name.substr(0, dot) + L" (" + suffix + L")" + name.substr(dot);
 }
 
-} // namespace
+DWORD place_exact(const std::wstring& staging_path, const std::wstring& final_path) noexcept
+{
+    if (MoveFileExW(staging_path.c_str(), final_path.c_str(), MOVEFILE_WRITE_THROUGH)) {
+        return ERROR_SUCCESS;
+    }
+    return GetLastError();
+}
 
 DWORD place_no_overwrite(const std::wstring& staging_path, const std::wstring& directory,
                          const std::wstring& preferred_name, PlacementResult& result) noexcept
@@ -37,7 +44,7 @@ DWORD place_no_overwrite(const std::wstring& staging_path, const std::wstring& d
     constexpr unsigned kMaxAttempts = 10000;
     for (unsigned index = 0; index < kMaxAttempts; ++index) {
         const std::wstring candidate =
-            join(directory, index == 0 ? preferred_name : numbered(preferred_name, index));
+            join(directory, index == 0 ? preferred_name : numbered_basename(preferred_name, index));
         if (MoveFileExW(staging_path.c_str(), candidate.c_str(), MOVEFILE_WRITE_THROUGH)) {
             result.final_path = candidate;
             return ERROR_SUCCESS;

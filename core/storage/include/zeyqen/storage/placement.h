@@ -10,6 +10,14 @@ struct PlacementResult {
     std::wstring final_path;
 };
 
+// "archive.tar.gz" with index 2 -> "archive.tar (2).gz"
+[[nodiscard]] std::wstring numbered_basename(const std::wstring& name, unsigned index);
+
+// No-replace, write-through move to one exact path. Fails with
+// ERROR_ALREADY_EXISTS rather than replacing anything.
+[[nodiscard]] DWORD place_exact(const std::wstring& staging_path,
+                               const std::wstring& final_path) noexcept;
+
 // Moves the staging file into `directory`, choosing a free name derived from
 // `preferred_name`. Never replaces an existing file: collisions become
 // "stem (N).ext". The staging file must be on the same volume as the
