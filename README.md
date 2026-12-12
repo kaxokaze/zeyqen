@@ -1,12 +1,8 @@
 <div align="center">
 
-  <table align="center" border="0" cellpadding="18" cellspacing="0">
-    <tr>
-      <td align="center" bgcolor="#ffffff">
-        <img src="./assets/branding/zeyqen-wordmark-bordered.svg" alt="ZEYQEN wordmark" width="400" />
-      </td>
-    </tr>
-  </table>
+  <p align="center">
+    <img src="./assets/branding/zeyqen-wordmark-bordered.svg" alt="ZEYQEN wordmark" width="400" />
+  </p>
 
   <br />
 
