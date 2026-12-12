@@ -3,117 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151515">
+  <meta name="theme-color" content="#f7f5f0">
   <meta name="description" content="ZEYQEN is an open-source, Windows-first download manager in development. Downloads, minus the noise.">
   <title>ZEYQEN — Coming Soon</title>
-  <link rel="icon" href="./assets/branding/zeyqen-wordmark.webp" type="image/webp">
-  <link rel="preload" href="./assets/branding/zeyqen-wordmark.webp" as="image" type="image/webp">
+  <link rel="icon" type="image/png" sizes="256x256" href="./assets/branding/zeyqen-pictorial-mark.png">
+  <link rel="apple-touch-icon" href="./assets/branding/zeyqen-pictorial-mark.png">
+  <link rel="preload" as="image" href="./assets/branding/zeyqen-pictorial-mark.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#" aria-label="ZEYQEN home">
-        <img src="./assets/branding/zeyqen-wordmark.webp" alt="ZEYQEN" width="156" height="48">
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-note">PROJECT / 001</span>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="ZEYQEN home">
+        <img src="./assets/branding/zeyqen-wordmark.webp" alt="ZEYQEN" width="148">
       </a>
-      <nav class="top-nav" aria-label="Main navigation">
-        <a href="#about">Overview</a>
-        <a href="#direction">Direction</a>
-        <a href="#open-source">Open source</a>
-        <a class="nav-github" href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <span class="nav-status"><span class="status-dot"></span> COMING SOON</span>
+        <a href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main id="main" class="layout">
-    <aside class="contents" aria-label="Page contents">
-      <p class="contents-label">ON THIS PAGE</p>
-      <a class="contents-link active" href="#about"><span>01</span> Overview</a>
-      <a class="contents-link" href="#principles"><span>02</span> Principles</a>
-      <a class="contents-link" href="#direction"><span>03</span> Project direction</a>
-      <a class="contents-link" href="#open-source"><span>04</span> Open source</a>
-      <div class="contents-rule"></div>
-      <p class="contents-small">An independent project<br>built in the open.</p>
-    </aside>
-
-    <article class="article">
-      <section class="hero" aria-labelledby="page-title">
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-mark"></span> WINDOWS · DOWNLOAD MANAGER</div>
-          <div class="coming-soon"><span class="status-dot"></span> COMING SOON</div>
-          <h1 id="page-title">Downloads,<br><span>minus the noise.</span></h1>
-          <p class="hero-lead">A lightweight, terminal-first download manager for Windows. Designed to make file transfers faster to manage, safer to resume and simpler to use.</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> AN OPEN-SOURCE WINDOWS PROJECT</p>
+          <h1 id="hero-title">Downloads,<br><span>minus the noise.</span></h1>
+          <p class="hero-description">
+            ZEYQEN is a Windows download manager in development.
+            Built around a simple idea: make downloads fast to manage,
+            dependable to resume, and easier to live with.
+          </p>
           <div class="hero-actions">
-            <a class="primary-link" href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a>
-            <span class="hero-caption">OPEN-SOURCE PROJECT · IN DEVELOPMENT</span>
+            <a class="github-button" href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">
+              Follow the project <span aria-hidden="true">↗</span>
+            </a>
+            <span class="action-note">SOURCE AVAILABLE ON GITHUB</span>
           </div>
         </div>
 
-        <aside class="project-card" aria-label="Project information">
-          <div class="card-topline"><span>PROJECT FILE</span><span class="card-index">ZX / 001</span></div>
-          <div class="card-title">ZEYQEN</div>
-          <p class="card-description">A focused tool for a task that should feel effortless.</p>
-          <dl class="project-facts">
-            <div><dt>Status</dt><dd><span class="fact-dot"></span> In development</dd></div>
-            <div><dt>Platform</dt><dd>Windows</dd></div>
-            <div><dt>Interface</dt><dd>Terminal-first</dd></div>
-            <div><dt>Source</dt><dd>Open source</dd></div>
-          </dl>
-          <div class="card-bottom"><span>BUILT IN THE OPEN</span><span>2026—</span></div>
-        </aside>
-      </section>
-
-      <div class="article-rule"><span>ZEYQEN / PROJECT NOTES</span><span>AN INTRODUCTION</span></div>
-
-      <section id="about" class="content-section">
-        <div class="section-heading"><span class="section-number">01</span><h2>Overview</h2></div>
-        <p class="article-copy">ZEYQEN is an open-source project to build a fast, reliable and low-overhead download manager for Windows. It is being designed around a simple idea: give the application a link and let it handle the complexity behind the download.</p>
-        <p class="article-copy muted-copy">The project is in its planning and engineering stage. The interface, download engine and Windows integration are being developed before the first stable release.</p>
-      </section>
-
-      <section id="principles" class="content-section">
-        <div class="section-heading"><span class="section-number">02</span><h2>Principles</h2></div>
-        <div class="principles-list">
-          <div class="principle"><span class="principle-index">A</span><div><h3>Fast by design</h3><p>Use the available connection efficiently. Adapt to the server instead of asking users to tune every download.</p></div></div>
-          <div class="principle"><span class="principle-index">B</span><div><h3>Reliable by default</h3><p>Make pause, resume and recovery part of the engine. Protect files when a connection or application fails.</p></div></div>
-          <div class="principle"><span class="principle-index">C</span><div><h3>Quiet on the system</h3><p>Keep the background process lightweight. Put useful information in a clear, keyboard-first terminal interface.</p></div></div>
+        <div class="hero-mark" aria-label="ZEYQEN pictorial mark">
+          <img src="./assets/branding/zeyqen-pictorial-mark.png" alt="" width="256" height="256">
+          <div class="mark-caption">
+            <span>ZEYQEN / 001</span>
+            <span>BUILT FOR WINDOWS</span>
+          </div>
         </div>
       </section>
 
-      <section id="direction" class="content-section">
-        <div class="section-heading"><span class="section-number">03</span><h2>Project direction</h2></div>
-        <p class="article-copy">The first release is focused on everyday HTTP and HTTPS downloads. The current direction includes:</p>
-        <ul class="direction-list">
-          <li><span>01</span> Single- and multi-connection transfers</li>
-          <li><span>02</span> Automatic scheduling and connection management</li>
-          <li><span>03</span> Safe pause, resume and crash recovery</li>
-          <li><span>04</span> Browser handoff and a clean terminal workflow</li>
-        </ul>
-        <p class="direction-note">These are development goals, not released features. The final implementation will be guided by testing and measured results.</p>
-      </section>
-
-      <section id="open-source" class="open-source-section">
-        <div class="open-source-copy">
-          <span class="section-number">04 / OPEN SOURCE</span>
-          <h2>Built in the open.</h2>
-          <p>ZEYQEN is being developed publicly. Follow the source, review the work and see how the project takes shape.</p>
+      <section class="project-notes" aria-label="Project notes">
+        <div class="note">
+          <span class="note-index">01 / THE IDEA</span>
+          <p>Give it a link.<br>Let it handle the rest.</p>
         </div>
-        <a class="github-link" href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">
-          <span class="github-mark" aria-hidden="true">⌘</span>
-          <span><strong>ZEYQEN on GitHub</strong><small>Source code and project updates</small></span>
-          <span class="github-arrow" aria-hidden="true">↗</span>
-        </a>
+        <div class="note">
+          <span class="note-index">02 / THE FOCUS</span>
+          <p>Fast transfers.<br>Reliable recovery.</p>
+        </div>
+        <div class="note">
+          <span class="note-index">03 / THE PROJECT</span>
+          <p>Independent.<br>Open source.</p>
+        </div>
       </section>
+    </main>
 
-      <footer class="article-footer">
-        <span>ZEYQEN — LESS NOISE. MORE CONTROL.</span>
-        <a href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">GITHUB ↗</a>
-      </footer>
-    </article>
-  </main>
+    <footer class="site-footer">
+      <span>LESS NOISE. MORE CONTROL.</span>
+      <span>ZEYQEN <span class="footer-separator">/</span> IN DEVELOPMENT</span>
+    </footer>
+  </div>
 </body>
 </html>
