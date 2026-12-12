@@ -1,7 +1,0 @@
-{
-  "name": "com.zeyqen.host",
-  "description": "ZEYQEN download handoff host",
-  "path": "@HOST_PATH@",
-  "type": "stdio",
-  "@EXTRA_KEY@": ["@EXTRA_VALUE@"]
-}
