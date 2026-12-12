@@ -37,6 +37,7 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
+          include-hidden-files: true
 
       - name: Deploy website
         id: deployment
