@@ -22,7 +22,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --page: var(--near-black);
     --ink: var(--white);
     --soft: rgba(255, 255, 255, .78);
