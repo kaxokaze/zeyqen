@@ -1,6 +1,7 @@
 <div align="center">
 
   <img src="zeyqen_red_patch_cutout.png" alt="Zeyqen logo" width="180" />
+  
   <p><strong>Building a Windows-first download manager.</strong></p>
 
   <p><sub>808s &amp; daydreams.</sub></p>
