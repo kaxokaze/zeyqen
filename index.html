@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f0">
-  <meta name="description" content="ZEYQEN is an open-source, Windows-first download manager in development. Downloads, minus the noise.">
+  <meta name="description" content="ZEYQEN is an open-source Windows download manager in development. Downloads, minus the noise.">
   <title>ZEYQEN — Coming Soon</title>
-  <link rel="icon" type="image/png" sizes="256x256" href="./assets/branding/zeyqen-pictorial-mark.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/branding/zeyqen-pictorial-mark.png">
   <link rel="apple-touch-icon" href="./assets/branding/zeyqen-pictorial-mark.png">
-  <link rel="preload" as="image" href="./assets/branding/zeyqen-pictorial-mark.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -19,7 +18,7 @@
       </a>
 
       <nav class="header-nav" aria-label="Main navigation">
-        <span class="nav-status"><span class="status-dot"></span> COMING SOON</span>
+        <a href="#about">About</a>
         <a href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">
           GitHub <span aria-hidden="true">↗</span>
         </a>
@@ -28,32 +27,25 @@
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> AN OPEN-SOURCE WINDOWS PROJECT</p>
-          <h1 id="hero-title">Downloads,<br><span>minus the noise.</span></h1>
-          <p class="hero-description">
-            ZEYQEN is a Windows download manager in development.
-            Built around a simple idea: make downloads fast to manage,
-            dependable to resume, and easier to live with.
-          </p>
-          <div class="hero-actions">
-            <a class="github-button" href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">
-              Follow the project <span aria-hidden="true">↗</span>
-            </a>
-            <span class="action-note">SOURCE AVAILABLE ON GITHUB</span>
-          </div>
+        <div class="hero-meta">
+          <p class="eyebrow"><span class="eyebrow-line"></span> OPEN-SOURCE SOFTWARE / WINDOWS</p>
+          <p class="coming-soon"><span class="status-dot"></span> COMING SOON</p>
         </div>
 
-        <div class="hero-mark" aria-label="ZEYQEN pictorial mark">
-          <img src="./assets/branding/zeyqen-pictorial-mark.png" alt="" width="256" height="256">
-          <div class="mark-caption">
-            <span>ZEYQEN / 001</span>
-            <span>BUILT FOR WINDOWS</span>
-          </div>
-        </div>
+        <h1 id="hero-title">Downloads,<br><span>minus the noise.</span></h1>
+
+        <p class="hero-description">
+          ZEYQEN is a Windows download manager in development.
+          It is being built to make downloads fast, reliable and simple —
+          with a lightweight engine and a focused terminal experience.
+        </p>
+
+        <a class="github-link" href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">
+          Follow development <span aria-hidden="true">↗</span>
+        </a>
       </section>
 
-      <section class="project-notes" aria-label="Project notes">
+      <section id="about" class="project-notes" aria-label="About ZEYQEN">
         <div class="note">
           <span class="note-index">01 / THE IDEA</span>
           <p>Give it a link.<br>Let it handle the rest.</p>
@@ -71,7 +63,7 @@
 
     <footer class="site-footer">
       <span>LESS NOISE. MORE CONTROL.</span>
-      <span>ZEYQEN <span class="footer-separator">/</span> IN DEVELOPMENT</span>
+      <a href="https://github.com/zeyqen/zeyqen" target="_blank" rel="noreferrer">VIEW SOURCE ↗</a>
     </footer>
   </div>
 </body>
