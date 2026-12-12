@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#151515">
   <meta name="description" content="ZEYQEN is an open-source Windows download manager in development. Fast downloads, reliable recovery, and a focused terminal experience.">
   <meta property="og:title" content="ZEYQEN — Downloads, minus the noise.">
   <meta property="og:description" content="An open-source, Windows-first download manager. Coming soon.">
@@ -21,9 +21,7 @@
       const root = document.documentElement;
       try {
         const savedTheme = localStorage.getItem("zeyqen-theme");
-        if (savedTheme === "light" || savedTheme === "dark") {
-          root.dataset.theme = savedTheme;
-        }
+        root.dataset.theme = savedTheme === "light" ? "light" : "dark";
       } catch (_) {}
       root.classList.add("is-loading");
     })();
